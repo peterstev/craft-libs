@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "name": "Orchard Studio",
+  "theme": {
+    "fonts": { "major": "Source Serif 4", "minor": "Source Sans 3" },
+    "colors": {
+      "dk1": "#222A22",
+      "lt1": "#FAF8EE",
+      "dk2": "#524A37",
+      "lt2": "#E4E8D3",
+      "accent1": "#49734D",
+      "accent2": "#AA653C",
+      "accent3": "#637B8E",
+      "accent4": "#9B716D",
+      "accent5": "#8C873F",
+      "accent6": "#7D6552",
+      "hlink": "#3E627C",
+      "folHlink": "#785C74"
+    }
+  },
+  "fontSources": { "major": { "fallback": "sans-serif" } },
+  "styles": {
+    "title": {
+      "font": { "themeRole": "major", "weight": 700 },
+      "color": { "slot": "accent1", "lumMod": 75000, "lumOff": 25000 },
+      "page": { "sizePt": 26 },
+      "slide": { "sizePt": 36 }
+    },
+    "body": {
+      "font": { "themeRole": "minor" },
+      "color": { "slot": "dk1" },
+      "page": { "sizePt": 11 },
+      "slide": { "sizePt": 20 }
+    },
+    "projectLabel": { "color": { "slot": "accent2" }, "slide": { "sizePt": 16 } }
+  }
+}

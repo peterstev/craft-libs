@@ -12,6 +12,7 @@ mod math;
 mod props;
 #[cfg(test)]
 mod save_cost;
+pub(crate) use props::ShownColorsGuard;
 mod sdt;
 mod story;
 pub(crate) use story::written_toc_span;
