@@ -5,6 +5,8 @@
 //! relative to its authorized guide directory.
 
 mod manifest;
+mod paragraph;
+pub use paragraph::{Alignment, LineSpacing, Paragraph};
 mod theme;
 
 use std::collections::BTreeMap;
@@ -54,6 +56,7 @@ pub struct Style {
     pub color: Option<ColorRef>,
     /// Whether to restore automatic text color instead of keeping the current one.
     pub automatic_color: bool,
+    pub paragraph: Option<Paragraph>,
     pub page: Option<Medium>,
     pub slide: Option<Medium>,
 }

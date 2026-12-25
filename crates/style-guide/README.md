@@ -33,6 +33,19 @@ also define custom roles. Applications decide how to map those roles to elements
 - Readers ignore optional fields they do not recognize. A new incompatible format needs a new
   schema version. An unknown schema version fails before any companion file is opened.
 
+### Optional paragraph settings in the local draft
+
+A role may specify `paragraph` without a page size. For example,
+`"bodyText": {"paragraph": {"lineSpacing": {"rule": "multiple", "value": 1.15}, "spaceAfterPt": 6.8}}`
+requests 115% line spacing and 6.8 points after a paragraph. The other properties stay unspecified.
+For `exactly` and `atLeast` the line height is in points.
+
+The remaining optional keys are `alignment` (left, center, right, justify or distribute),
+`spaceBeforePt`, `leftIndentPt`, `rightIndentPt`, `firstLineIndentPt` and `hangingIndentPt`.
+Use at most one special indent. A zero clears that indent. Only left and right indents may be
+negative. Unknown fields, nulls and empty paragraph objects are rejected. Consumers check that
+the target accepts paragraph properties and report any unsupported conversions.
+
 The library accepts the manifest as a stream and calls the file opener for a companion theme.
 Use a directory capability or the caller's equivalent authorization when opening that sibling.
 The library bounds both streams and uses the existing OPC reader and DrawingML theme parser.

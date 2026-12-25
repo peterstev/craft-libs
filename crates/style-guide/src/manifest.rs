@@ -118,6 +118,8 @@ struct Role {
     color: Option<ThemeColor>,
     #[serde(default)]
     automatic_color: bool,
+    #[serde(default, deserialize_with = "crate::paragraph::present")]
+    paragraph: Option<crate::Paragraph>,
     page: Option<Medium>,
     slide: Option<Medium>,
 }
@@ -189,7 +191,18 @@ impl Role {
         if self.bold.is_some() && self.font.is_some() {
             return Err(field("bold", "use font.weight when specifying a typeface"));
         }
-        Ok(Style { font: self.font, bold: self.bold, color, automatic_color: self.automatic_color, page: self.page, slide: self.slide })
+        if let Some(paragraph) = &self.paragraph {
+            paragraph.validate(name)?;
+        }
+        Ok(Style {
+            paragraph: self.paragraph,
+            font: self.font,
+            bold: self.bold,
+            color,
+            automatic_color: self.automatic_color,
+            page: self.page,
+            slide: self.slide,
+        })
     }
 }
 

@@ -296,3 +296,36 @@ fn a_companion_link_cannot_leave_the_authorized_directory() {
     let result = load(fixture::MANIFEST, |name| folder.open(name));
     assert!(matches!(result, Err(Error::Read { file, .. }) if file == "house.thmx"));
 }
+
+#[test]
+fn paragraph_settings_are_sparse_and_invalid_settings_fail_before_opening_a_theme() {
+    use craft_style_guide::LineSpacing;
+    let mut file: serde_json::Value = serde_json::from_slice(INLINE_GUIDE).unwrap();
+    let data = json!({"spaceAfterPt":6.8,"lineSpacing":{"rule":"multiple","value":1.15},"hangingIndentPt":0});
+    file["styles"]["bodyText"] = json!({"paragraph":data});
+    let read = |guide: &serde_json::Value| load(guide.to_string().as_bytes(), |_| -> io::Result<io::Empty> { panic!("unexpected theme access") });
+    let result = read(&file).unwrap();
+    let p = result.styles["bodyText"].paragraph.unwrap();
+    assert_eq!(p.line_spacing, Some(LineSpacing::Multiple(1.15)));
+    assert!(p.space_before_pt.is_none());
+    assert_eq!(serde_json::to_value(p).unwrap()["spaceAfterPt"], data["spaceAfterPt"]);
+    assert_eq!(p.hanging_indent_pt, Some(0.0));
+
+    file["theme"] = json!("companion.thmx");
+    for invalid in [
+        json!({}),
+        json!(null),
+        json!({"spaceAfterPt":null}),
+        json!({"alignment":"diagonal"}),
+        json!({"firstLineIndentPt":0,"hangingIndentPt":3}),
+        json!({"leftIndentPt":-1600}),
+        json!({"spaceAfterPt":-1}),
+        json!({"rightIndentPt":2,"wrong":1}),
+        json!({"lineSpacing":{"rule":"multiple","value":0}}),
+        json!({"lineSpacing":{"rule":"atLeast","value":-1}}),
+        json!({"lineSpacing":{"rule":"exactly","value":12,"extra":1}}),
+    ] {
+        file["styles"]["bodyText"]["paragraph"] = invalid.clone();
+        assert!(read(&file).is_err(), "accepted {invalid}");
+    }
+}
